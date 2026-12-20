@@ -22,7 +22,7 @@ if (process.env.CI) {
   // process.exit(0)
 }
 
-const serverPath = fileURLToPath(join(import.meta.url, '../server/websocket.mjs'))
+const serverPath = fileURLToPath(new URL('./server/websocket.mjs', import.meta.url))
 
 const child = fork(serverPath, [], {
   stdio: ['pipe', 'pipe', 'pipe', 'ipc']

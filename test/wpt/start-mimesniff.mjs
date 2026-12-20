@@ -6,7 +6,7 @@ import { on } from 'events'
 
 const { WPT_REPORT } = process.env
 
-const serverPath = fileURLToPath(join(import.meta.url, '../server/server.mjs'))
+const serverPath = fileURLToPath(new URL('./server/server.mjs', import.meta.url))
 
 const child = fork(serverPath, [], {
   stdio: ['pipe', 'pipe', 'pipe', 'ipc']
